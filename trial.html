@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You! 🎀</title>
+    <style>
+        body {
+            background-color: #ffdae9; /* Baby Pink */
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #container {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 5px solid #ffb7d5;
+            max-width: 400px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff4d94;
+            font-size: 24px;
+        }
+
+        .kitty-img {
+            width: 150px;
+            margin-bottom: 15px;
+        }
+
+        .btn-group {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d94;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #ffb7d5;
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Success Page View */
+        .hidden {
+            display: none;
+        }
+
+        .bow {
+            color: #ff4d94;
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="proposalSection">
+            <span class="bow">🎀 🎀 🎀</span>
+            <h1>Hey, do you wanna be my bf?</h1>
+            <img src="https://i.pinimg.com/originals/f3/84/75/f3847587747805166299b8f723653139.png" alt="Hello Kitty" class="kitty-img">
+            <div class="btn-group">
+                <button id="yesBtn" onclick="sayYes()">Yes</button>
+                <button id="noBtn" onclick="sayNo()">No</button>
+            </div>
+        </div>
+
+        <div id="successSection" class="hidden">
+            <span class="bow">🍎 🎀 🍎</span>
+            <h1 style="font-size: 32px;">Yay! ❤️</h1>
+            <img src="https://i.pinimg.com/originals/05/8d/f9/058df930514930e46a782803b9b47cf2.png" alt="Happy Kitty" class="kitty-img">
+            <h1>You will be a great hubby!</h1>
+        </div>
+    </div>
+
+    <script>
+        const noMessages = [
+            "Why?",
+            "Am I that bad? 🥺",
+            "Please say yes...",
+            "I love you tho!",
+            "Don't be mean! 🎀",
+            "Try clicking Yes instead?"
+        ];
+        
+        let messageIndex = 0;
+
+        function sayNo() {
+            // Show the pop-up alert
+            alert(noMessages[messageIndex]);
+            
+            // Cycle through messages
+            messageIndex = (messageIndex + 1) % noMessages.length;
+            
+            // Move the "No" button randomly so it's harder to click again!
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = "absolute";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        function sayYes() {
+            document.getElementById('proposalSection').classList.add('hidden');
+            document.getElementById('successSection').classList.remove('hidden');
+            // Stop the No button from jumping if it was already moving
+            document.getElementById('noBtn').style.display = "none";
+        }
+    </script>
+</body>
+</html>
